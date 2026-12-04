@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Sheepalin’</title>
+<meta name="theme-color" content="#fffdf7">
+<meta name="apple-mobile-web-app-title" content="Sheepalin’">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" href="fonts/nunito-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <section id="homeView" data-view="home" aria-labelledby="brand">
+  <header class="masthead">
+    <h1 id="brand" class="brand" tabindex="-1"><span class="brand-mascot"><img id="brandSheep" width="44" height="44" alt=""></span>Sheepalin'</h1>
+    <p id="time" class="time"></p>
+  </header>
+
+  <div id="homeAlarmSlot">
+    <h2 class="wake-heading">Next wake-up</h2>
+    <div id="alarmSurface">
+    <section class="alarm-dock" aria-label="Your alarm">
+      <div class="alarm-readout">
+        <div class="alarm-details">
+          <p id="alarmLabel" class="alarm-label">Wake-up time</p>
+        <p id="armed" class="chip"><svg class="i on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><svg class="i off" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"/><path d="m2 2 20 20"/><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"/></svg><span></span></p>
+        </div>
+        <p class="alarm"><span id="alarm"></span> <span id="alarmPeriod" class="alarm-period"></span></p>
+        <p id="nextAlarmDate" class="foot alarm-condition" hidden></p>
+        <p id="alarmNotice" class="foot alarm-condition" hidden>Rings while this page stays visible and the screen stays on.</p>
+        <button id="countdownDisplay" class="countdown" type="button" aria-pressed="false" aria-describedby="countdownHint" hidden>
+          <span id="left" class="left"></span>
+          <span class="cap">until your alarm</span>
+          <span id="alarmTrail" class="alarm-trail" aria-hidden="true">
+            <span class="trail-lane">
+              <span class="trail-fences"><i></i><i></i><i></i><i></i></span>
+              <span class="trail-sheep"><img id="trailSheep" alt="" width="36" height="36"></span>
+              <span class="trail-finish">✦</span>
+            </span>
+          </span>
+          <span id="countdownHint">Show total minutes</span>
+        </button>
+      </div>
+      <button id="change" class="btn alarm-action" aria-haspopup="dialog"><span class="alarm-action-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></svg></span>Change alarm<span class="alarm-action-chevron" aria-hidden="true"></span></button>
+    </section>
+    <div id="warn" class="warn" role="status" hidden>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div><p id="warnLine"></p><p id="warnDo" class="warn-do"></p></div>
+      <button id="enableAlarmSound" type="button" class="btn" hidden>Enable sound</button>
+    </div>
+    </div>
+  </div>
+
+  <div class="scene">
+    <section id="sheepStage" class="sheep-stage" aria-labelledby="sheepHeading">
+      <div class="pasture" aria-hidden="true">
+        <div class="pasture-sky"></div>
+        <div class="pasture-orbit"></div>
+        <div class="hill"><i></i><i></i><i></i><i></i></div>
+        <div class="hoof-shadow"></div>
+      </div>
+      <button id="pokeSheep" type="button" class="sheep-poke" aria-label="Tap the sheep for another line">
+        <img id="sheep" class="sheep" src="img/sheep/tier1.webp" alt="" width="200" height="200">
+        <canvas id="sheepFrames" class="sheep" width="256" height="256" aria-hidden="true" hidden></canvas>
+        <span class="grass-contact" aria-hidden="true"></span>
+      </button>
+      <button id="spinHill" type="button" class="hill-spin" aria-label="Spin the hill faster" title="Tap or swipe to spin the hill faster"><span>Swipe the hill</span></button>
+      <span id="hayReaction" class="hay-reaction" aria-hidden="true" hidden><span id="hayBundle" class="hay-bundle"></span><span class="hay-heart">♥</span></span>
+      <div class="sheep-copy">
+        <h2 id="sheepHeading">Sheep says</h2>
+        <p id="roast" class="roast" aria-live="polite"></p>
+        <details id="lineSource" class="line-source" hidden>
+          <summary>Sleep fact source</summary>
+          <p id="lineCitation"></p>
+          <a id="lineSourceLink" target="_blank" rel="noopener noreferrer" hidden>Open source online <span class="sr-only">(new tab)</span></a>
+        </details>
+      </div>
+    </section>
+
+  </div>
+
+    <div class="home-tools">
+      <button id="giveHay" class="btn ghost" type="button">Give hay</button>
+      <p id="sheepActivity" class="sheep-activity">Counting sheep</p>
+    </div>
+    <section class="streak" aria-labelledby="streakHeading">
+      <header>
+        <div><h2 id="streakHeading">Wake-up streak</h2><p id="streakCount" class="streak-count">0 days</p></div>
+        <a href="#insights" class="streak-link">Insights</a>
+      </header>
+      <ol id="streakWeek" class="streak-week" aria-label="Wake-up missions completed over the last seven days"></ol>
+      <p id="streakHint" class="streak-hint"></p>
+    </section>
+
+  </section>
+
+  <section id="alarmView" class="app-screen" data-view="alarm" aria-labelledby="alarmHeading" hidden>
+    <header class="screen-header">
+      <h1 id="alarmHeading" tabindex="-1">Alarm</h1>
+      <p>Your next wake-up</p>
+    </header>
+    <div id="alarmsSlot"></div>
+    <section class="alarm-controls" aria-label="Alarm controls">
+      <button id="testAlarm" class="btn ghost" type="button">Test sound</button>
+      <button id="skipAlarm" class="btn ghost" type="button" hidden>Skip next alarm</button>
+      <button id="pauseAlarm" class="btn ghost" type="button" hidden>Pause alarm</button>
+      <p id="alarmFeedback" class="foot" role="status"></p>
+    </section>
+    <details class="foot alarm-help">
+      <summary>How the web alarm rings</summary>
+      <p>Keep this page visible and the screen on. Check your media volume and audio output. Plugging in helps overnight.</p>
+    </details>
+  </section>
+
+  <section id="insightsView" class="app-screen" data-view="insights" aria-labelledby="insightsHeading" hidden>
+    <header class="screen-header">
+      <h1 id="insightsHeading" tabindex="-1">Insights</h1>
+      <p>Your wake-up challenges on this device</p>
+    </header>
+    <div id="insightsEmpty" class="surface empty-insights">
+      <img src="img/sheep/stopped-still.webp" width="96" height="96" alt="">
+      <div><h2>No wake-ups logged</h2><p>Complete a challenge when your alarm rings to see it here.</p><button id="insightsDemo" class="btn ghost demo-link" type="button">Try the demo</button></div>
+    </div>
+    <div id="insightsData" class="insights-data" hidden>
+      <section class="surface week" aria-labelledby="weekHeading">
+        <header><h2 id="weekHeading">Last 7 days</h2><p id="weekSummary"></p></header>
+        <ol id="insightsWeek" class="week-bars" aria-label="Completed challenges by day"></ol>
+        <p id="weekAverage" class="insights-note"></p>
+        <p id="weekAlarmEvents" class="insights-note"></p>
+      </section>
+      <section class="surface recent" aria-labelledby="recentHeading">
+        <h2 id="recentHeading">Recent wake-ups</h2>
+        <p id="recentEmpty" class="insights-note" hidden>No completed wake-ups yet.</p>
+        <ul id="insightsRecent" class="wake-list"></ul>
+      </section>
+    </div>
+  </section>
+
+  <section id="settingsView" class="app-screen" data-view="settings" aria-labelledby="settingsHeading" hidden>
+    <header class="screen-header">
+      <h1 id="settingsHeading" tabindex="-1">Settings</h1>
+    </header>
+    <div class="settings-list">
+      <button id="soundSettings" class="setting-row" type="button" aria-haspopup="dialog">
+        <span>Alarm sound</span><span id="currentSound"></span><span aria-hidden="true">›</span>
+      </button>
+      <fieldset id="sheepTone" class="setting-mood" aria-describedby="moodHint">
+        <legend>Sheep's mood</legend>
+        <p id="moodHint" class="select-label">Choose how the sheep talks</p>
+        <div class="mood-grid">
+          <label class="tile-option">
+            <input type="radio" name="sheep-tone" value="mix" checked>
+            <span class="mood-card"><img data-pose="tier1" width="88" height="88" alt=""><strong>Mix</strong></span>
+          </label>
+          <label class="tile-option">
+            <input type="radio" name="sheep-tone" value="blunt">
+            <span class="mood-card"><img data-pose="task" width="88" height="88" alt=""><strong>Roast</strong></span>
+          </label>
+          <label class="tile-option">
+            <input type="radio" name="sheep-tone" value="funny">
+            <span class="mood-card"><img data-pose="stopped" width="88" height="88" alt=""><strong>Joke</strong></span>
+          </label>
+          <label class="tile-option">
+            <input type="radio" name="sheep-tone" value="dark">
+            <span class="mood-card"><img data-pose="tier3" width="88" height="88" alt=""><strong>Dark humor</strong></span>
+          </label>
+          <label class="tile-option">
+            <input type="radio" name="sheep-tone" value="reality">
+            <span class="mood-card"><img data-pose="snooze" width="88" height="88" alt=""><strong>Sleep fact</strong></span>
+          </label>
+          <label class="tile-option">
+            <input type="radio" name="sheep-tone" value="soft">
+            <span class="mood-card"><img data-pose="tier1" width="88" height="88" alt=""><strong>Softie</strong></span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+    <section class="missions" aria-labelledby="missionsHeading">
+      <h2 id="missionsHeading" tabindex="-1">Wake-up missions</h2>
+      <fieldset class="mission-choice" aria-describedby="missionChoiceHint">
+        <legend>When my alarm rings</legend>
+        <div class="mission-reel">
+          <div id="missionRail" class="mission-rail"></div>
+          <div id="missionSpinWindow" class="mission-spin-window" aria-hidden="true" hidden></div>
+        </div>
+        <p id="missionResult" class="mission-result" role="status"></p>
+        <p id="missionSaved" class="foot">Saved for your alarm</p>
+        <p id="missionChoiceHint" class="foot">Scroll, tap a card, or spin. Confirm to save your choice.</p>
+        <div class="mission-actions"><button id="spinMission" type="button" class="btn ghost">Spin</button><button id="useMission" type="button" class="btn" disabled>Use this mission</button></div>
+      </fieldset>
+      <p>Practice a mission quietly or try the full alarm demo.</p>
+      <button id="tryDemo" class="btn ghost" type="button" aria-haspopup="dialog">Try the demo</button>
+      <div id="missionPractice" class="mission-grid">
+        <button type="button" data-mission="reaction" aria-haspopup="dialog">
+          <span class="mission-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg></span>
+          <strong>Reaction test</strong><span>Catch three targets.</span>
+        </button>
+        <button type="button" data-mission="shake" aria-haspopup="dialog">
+          <span class="mission-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M11 17h2M5 7 3 10l2 3m14-2 2 3-2 3"/></svg></span>
+          <strong>Shake it</strong><span>Keep your phone moving.</span>
+        </button>
+        <button type="button" data-mission="retype" aria-haspopup="dialog">
+          <span class="mission-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01m3.32 0h.01m3.32 0h.01M17 10h.01M8 14h8"/></svg></span>
+          <strong>Retype this</strong><span>Type back the sheep's roast.</span>
+        </button>
+        <button type="button" data-mission="reason" aria-haspopup="dialog">
+          <span class="mission-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm3 5h8m-8 3h5"/></svg></span>
+          <strong>Your reason</strong><span>Say why you're getting up.</span>
+        </button>
+      </div>
+    </section>
+    <p id="settingsFeedback" class="settings-feedback" role="status"></p>
+  </section>
+
+  <nav id="appNav" class="app-nav" aria-label="Main navigation">
+    <a href="#home" data-destination="home" aria-current="page">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7M6 10v10h4v-5h4v5h4V10"/></svg><span>Home</span>
+    </a>
+    <a href="#alarm" data-destination="alarm">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2 1M4 7l3-3m10 0 3 3M7 19l-1 2m11-2 1 2"/></svg><span>Alarm</span>
+    </a>
+    <button id="quickAlarm" class="nav-set" type="button" aria-haspopup="dialog">
+      <span class="nav-set-icon"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Set alarm</span>
+    </button>
+    <a href="#insights" data-destination="insights">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4m5 4V5m5 11V9"/></svg><span>Insights</span>
+    </a>
+    <a href="#settings" data-destination="settings">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><path d="M8 5v4m8 1v4m-6 1v4"/></svg><span>Settings</span>
+    </a>
+  </nav>
+</main>
+
+<dialog id="demo" class="demo" aria-labelledby="demoTitle">
+  <div class="demo-bar">
+    <p id="demoLabel">Alarm demo</p>
+    <button id="closeDemo" class="btn ghost">Exit demo</button>
+  </div>
+  <div id="demoStage" class="demo-stage">
+    <div class="hill" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hoof-shadow" aria-hidden="true"></div>
+    <img id="demoSheep" class="sheep" src="img/sheep/tier1.webp" width="200" height="200" alt="">
+    <span class="grass-contact" aria-hidden="true"></span>
+  </div>
+  <h2 id="demoTitle" tabindex="-1"></h2>
+  <p id="demoLine"></p>
+  <div id="demoTask"></div>
+  <button id="demoNext" class="btn wide"></button>
+</dialog>
+
+<dialog id="panel" class="sheet card" aria-labelledby="panelTitle">
+    <h2 id="panelTitle" class="title" tabindex="-1">Change alarm</h2>
+    <div id="timeField" class="time-field">
+      <label class="select-label" for="picker">Wake me at</label>
+      <input id="picker" type="time" required aria-errormessage="timeError">
+      <div id="timeAdjust" class="time-adjust">
+        <button type="button" class="btn ghost" data-minutes="-15" aria-label="15 minutes earlier">−15 min</button>
+        <button type="button" class="btn ghost" data-minutes="15" aria-label="15 minutes later">+15 min</button>
+      </div>
+      <output id="adjustedTime" class="sr-only" aria-live="polite"></output>
+      <p id="timeError" class="err" role="alert" hidden>Choose a wake-up time.</p>
+    </div>
+    <div class="sound-summary"><button id="toggleSoundOptions" type="button" class="btn ghost" aria-expanded="false" aria-controls="alarmSound"><span>Sound</span><span id="draftSound"></span></button><button id="previewSound" type="button" class="btn ghost">Preview sound</button></div>
+    <fieldset id="alarmSound" class="sound-bank" hidden>
+      <legend>Alarm sound</legend>
+      <div class="sound-grid">
+        <label class="tile-option">
+          <input type="radio" name="alarm-sound" value="classic" checked>
+          <span class="sound-face"><svg class="sound-icon" viewBox="0 0 48 36" aria-hidden="true"><path d="M3 18h8V8h9v20h9V8h9v10h7"/></svg><strong>Classic beep</strong><small>Three rising beeps</small></span>
+        </label>
+        <label class="tile-option">
+          <input type="radio" name="alarm-sound" value="sheep">
+          <span class="sound-face"><img src="img/sheep/ringing-still.webp" width="54" height="54" alt=""><strong>Sheep &amp; cowbell</strong><small>One baa, then a bell</small></span>
+        </label>
+        <label class="tile-option">
+          <input type="radio" name="alarm-sound" value="cowbell">
+          <span class="sound-face"><svg class="sound-icon" viewBox="0 0 48 36" aria-hidden="true"><path d="M22 7V4h5v3m-13 3h20l4 18H10Zm8 18v4h5v-4"/></svg><strong>Cowbell</strong><small>Two bell strikes</small></span>
+        </label>
+        <label class="tile-option">
+          <input type="radio" name="alarm-sound" value="baa">
+          <span class="sound-face"><img src="img/sheep/tier1-still.webp" width="48" height="48" alt=""><strong>Soft baa</strong><small>One low bleat</small></span>
+        </label>
+        <label class="tile-option">
+          <input type="radio" name="alarm-sound" value="flock">
+          <span class="sound-face"><img src="img/sheep/task-still.webp" width="48" height="48" alt=""><strong>Sheep chorus</strong><small>Three overlapping baas</small></span>
+        </label>
+        <label class="tile-option">
+          <input type="radio" name="alarm-sound" value="chime">
+          <span class="sound-face"><svg class="sound-icon" viewBox="0 0 48 36" aria-hidden="true"><path d="M9 26V9m15 24V9m15 13V9M5 9h38M9 26h.01M24 33h.01M39 22h.01"/></svg><strong>Bright chimes</strong><small>Three melodic notes</small></span>
+        </label>
+      </div>
+    </fieldset>
+    <p id="previewError" class="err" role="status" hidden>Couldn't start the preview. Tap Preview sound to try again.</p>
+    <p id="panelNote" class="sheet-note">Keep this page visible and the screen on for the alarm to ring.</p>
+    <p id="saveErr" class="err" role="alert" hidden>Armed for this session only. Your browser won't save it, so closing or reloading this page loses the alarm. Turn off private browsing to fix it.</p>
+    <div class="sheet-actions">
+      <button id="cancel" class="btn ghost">Cancel</button>
+      <button id="save" class="btn">Save &amp; arm</button>
+      <button id="saveSound" class="btn" hidden>Save sound</button>
+    </div>
+</dialog>
+
+<div id="ring" class="overlay" role="dialog" aria-modal="true" aria-label="Alarm" hidden>
+  <div class="ring-body">
+    <h2 class="up">Up.</h2>
+    <img id="ringSheep" class="sheep" src="img/sheep/ringing.webp" alt="" width="200" height="200">
+    <div class="card linecard"><p id="ringLine" class="roast"></p><p id="ringInfo" class="alarm"></p></div>
+    <section class="card taskcard" aria-labelledby="taskTitle">
+      <h3 id="taskTitle" class="card-h"><svg class="i t-reaction" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><svg class="i t-shake" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 2 2-2 2 2 2-2 2"/><path d="m22 8-2 2 2 2-2 2 2 2"/><rect width="8" height="14" x="8" y="5" rx="1"/></svg><svg class="i t-retype" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg><svg class="i t-reason" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span></span></h3>
+      <div id="task" class="task"></div>
+    </section>
+  </div>
+  <div id="ringBtns" class="stack actions">
+    <button id="stop" class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>Stop</button>
+    <button id="snooze" class="btn ghost"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Snooze</button>
+  </div>
+  <button id="done" class="btn actions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Done</button>
+</div>
+<script src="countdown.js"></script>
+<script src="logic.js"></script>
+<script src="lines.js"></script>
+<script src="alarm.js"></script>
+<script src="tasks.js"></script>
+<script src="app.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});</script>
+</body>
+</html>
